@@ -1,35 +1,21 @@
-# GDS — Qualidade Pós-Entrega em Lote (Web V8)
+# GDS — Qualidade Pós-Entrega Web V11
 
-Versão simplificada para **GitHub + Vercel**, sem Python, sem arquivos `.bat`, sem instalar auxiliares e sem reiniciar entre clientes.
+Sistema web para preparação de contatos no WhatsApp Web, com fila assistida e contato individual.
 
-## Como usar
+## Fluxo
+- **Em lote:** cole AWB, destinatário, remetente e telefone; sem NF obrigatória. Abra a conversa e envie cada mensagem manualmente.
+- **Contato individual sem documento:** o botão **Abrir WhatsApp sem anexo** abre o texto pronto.
+- **Contato individual com NF/etiqueta:** selecione PDF, JPG ou PNG. O botão passa a **Preparar WhatsApp + documento**. Para colocar o anexo na prévia, é necessário o **auxiliar local V11**, executado no próprio computador do operador.
+- O auxiliar **não clica Enviar**. Confira destinatário, PDF e legenda na janela do WhatsApp; clique Enviar e somente depois confirme no programa.
 
-1. Abra `index.html` para testar a interface, ou publique no Vercel.
-2. Selecione **Colar lista do Excel**.
-3. No Excel, organize `AWB | DESTINATÁRIO | REMETENTE | TELEFONE` e copie as linhas (com ou sem cabeçalho).
-4. Cole no campo e confirme que as remessas constam como entregues e o contato é autorizado.
-5. Clique em **Adicionar contatos à fila**.
-6. Selecione um registro, confira a mensagem e clique em **Abrir no WhatsApp Web**.
-7. Envie pelo WhatsApp e volte para clicar em **Confirmar envio**. O próximo contato pendente será selecionado automaticamente.
-8. Registre confirmações, divergências e respostas na tela. Exporte o CSV para backup.
+## Atualizar o auxiliar V10 para V11
+Feche a janela preta atual. Dentro da pasta existente `GDS_Auxiliar_Web_v10`, substitua **somente** `app.py` pelo da correção V11. Mantenha `origem_autorizada.txt` e `.venv`. Abra `INICIAR_AUXILIAR.bat` e atualize o site com Ctrl+F5.
 
-Também permite cadastrar um contato por vez. Nesse modo, você pode selecionar uma NF ou etiqueta para referência, mas precisará anexá-la manualmente na conversa do WhatsApp. **No lote, a NF não é obrigatória nem utilizada.**
+Verifique em `http://127.0.0.1:8765/api/ping` que `version` seja `11`, `ready` seja `true` e `originConfigured` seja `true`. Digite o endereço manualmente na barra do navegador.
 
-## Publicar GitHub + Vercel
-
-1. Crie ou use um repositório GitHub autorizado para o projeto.
-2. Coloque `index.html`, `gds-logo.png` e `README.md` na raiz desse repositório. **Não envie dados de clientes, planilhas, NF ou etiquetas para o repositório.**
-3. Na Vercel, importe o repositório em **Add New / Project**.
-4. Escolha **Framework Preset = Other**, sem build command, e clique em **Deploy**.
-5. A Vercel gera um link HTTPS; verifique com dados fictícios antes de usar na operação.
-
-## Limites importantes
-
-- A versão web **preenche uma conversa por vez**; o operador **envia manualmente** pelo WhatsApp Web e confirma o envio no programa.
-- Não faz disparo automático em massa, não envia anexos automaticamente e não lê respostas automaticamente. Esses recursos dependem de integração oficial com WhatsApp Business Platform e autorização corporativa.
-- Os registros ficam **somente no localStorage do navegador**. Não há banco compartilhado, login nem trilha de auditoria centralizada. Mesmo link em outro computador não mostrará os registros.
-- Antes de publicar para uso com dados reais, obter aprovação da TI, privacidade e do responsável pelo número corporativo. Link público não equivale a controle de acesso.
-- Use somente AWBs que constam como entregues em sistema e contatos corporativos autorizados. Preserve as evidências operacionais e a privacidade dos clientes.
-- Se houver dados em versões anteriores, exporte o CSV antigo. Se a V8 substituir a V7 **no mesmo endereço do site e no mesmo navegador**, ela copia os registros da V7 na primeira abertura sem apagar os originais. Em novo domínio/computador, os dados não aparecem automaticamente; preserve uma exportação CSV da versão anterior.
-
-Arquivos do projeto: `index.html` (tela + lógica), `gds-logo.png` (marca oficial fornecida), `README.md` (instruções).
+## Limitações e segurança
+- Sem auxiliar, um site hospedado na Vercel **não anexa arquivos automaticamente** no WhatsApp Web. Nesse caso, o arquivo deve ser anexado manualmente.
+- A automação de navegador pode falhar se o WhatsApp alterar seus elementos. O auxiliar V11 tenta confirmar a prévia e retorna erro quando não consegue.
+- O histórico continua somente no armazenamento local do navegador. Faça exportação CSV regularmente; não há base compartilhada ou login corporativo.
+- O repositório é código-fonte, não local de armazenamento para notas fiscais ou dados dos clientes.
+- Para envio sem auxiliar local, é necessária integração autorizada com a WhatsApp Business Platform e conformidade corporativa.
