@@ -166,6 +166,7 @@ async function prepareWithFile(){
     const ping=await auxFetch('/api/ping');
     if(!ping.ok)throw Error('O auxiliar não autorizou seu endereço. Execute CONFIGURAR_SITE.bat e informe o link exato da Vercel.');
     const info=await ping.json();
+    if(String(info.version)!=='11')throw Error('Você está executando o auxiliar versão '+(info.version||'desconhecida')+'. Feche a janela preta antiga e atualize somente o app.py para a versão 11.');
     if(!info.ready)throw Error('O auxiliar está aberto, mas o Playwright não está instalado. Execute INICIAR_AUXILIAR.bat.');
     if(!info.originConfigured)throw Error('Configure o endereço da Vercel no CONFIGURAR_SITE.bat.');
     auxStatus('Lendo o documento e enviando ao auxiliar local. O arquivo não será enviado à Vercel.');
