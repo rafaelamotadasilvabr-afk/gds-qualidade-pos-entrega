@@ -1,21 +1,27 @@
-# GDS — Qualidade Pós-Entrega Web V11
+# GDS — Qualidade Pós-Entrega Web
 
-Sistema web para preparação de contatos no WhatsApp Web, com fila assistida e contato individual.
+Sistema online de contatos de qualidade pelo WhatsApp Web. A versão atual não possui campo de NF/etiqueta, pois o link não consegue anexar documentos automaticamente.
 
-## Fluxo
-- **Em lote:** cole AWB, destinatário, remetente e telefone; sem NF obrigatória. Abra a conversa e envie cada mensagem manualmente.
-- **Contato individual sem documento:** o botão **Abrir WhatsApp sem anexo** abre o texto pronto.
-- **Contato individual com NF/etiqueta:** selecione PDF, JPG ou PNG. O botão passa a **Preparar WhatsApp + documento**. Para colocar o anexo na prévia, é necessário o **auxiliar local V11**, executado no próprio computador do operador.
-- O auxiliar **não clica Enviar**. Confira destinatário, PDF e legenda na janela do WhatsApp; clique Enviar e somente depois confirme no programa.
+## Contato individual
 
-## Atualizar o auxiliar V10 para V11
-Feche a janela preta atual. Dentro da pasta existente `GDS_Auxiliar_Web_v10`, substitua **somente** `app.py` pelo da correção V11. Mantenha `origem_autorizada.txt` e `.venv`. Abra `INICIAR_AUXILIAR.bat` e atualize o site com Ctrl+F5.
+1. Preencha AWB, destinatário, remetente e telefone.
+2. Confirme as condições de contato e adicione à fila.
+3. Selecione o contato e clique em **Abrir conversa com mensagem**.
+4. Confira o número e o texto no WhatsApp; se necessário, anexe NF ou etiqueta diretamente na conversa.
+5. Envie a mensagem no WhatsApp. Só depois clique em **Confirmar envio** no programa.
 
-Verifique em `http://127.0.0.1:8765/api/ping` que `version` seja `11`, `ready` seja `true` e `originConfigured` seja `true`. Digite o endereço manualmente na barra do navegador.
+## Contatos em lote
+
+Cole linhas de uma planilha com as colunas AWB | Destinatário | Remetente | Telefone. O programa gera a mensagem personalizada para cada registro e permite avançar para o próximo após a confirmação manual. Não faz disparos em massa automaticamente.
+
+## Publicação
+
+O código está neste repositório GitHub e pode ser publicado na Vercel como projeto estático. Não exige Python nem instalação local.
 
 ## Limitações e segurança
-- Sem auxiliar, um site hospedado na Vercel **não anexa arquivos automaticamente** no WhatsApp Web. Nesse caso, o arquivo deve ser anexado manualmente.
-- A automação de navegador pode falhar se o WhatsApp alterar seus elementos. O auxiliar V11 tenta confirmar a prévia e retorna erro quando não consegue.
-- O histórico continua somente no armazenamento local do navegador. Faça exportação CSV regularmente; não há base compartilhada ou login corporativo.
-- O repositório é código-fonte, não local de armazenamento para notas fiscais ou dados dos clientes.
-- Para envio sem auxiliar local, é necessária integração autorizada com a WhatsApp Business Platform e conformidade corporativa.
+
+- O botão utiliza um link para abrir a conversa com o texto preenchido. O navegador e o WhatsApp do operador devem permitir essa abertura.
+- O site **não anexa NF/etiqueta e não envia mensagens automaticamente**. Se necessário, o operador anexa o documento no próprio WhatsApp.
+- Os registros ficam no armazenamento local do navegador, não em banco compartilhado; exporte CSV periodicamente.
+- O repositório não deve receber NFs, etiquetas, listas de contatos ou dados de clientes.
+- Para envio automático de documentos a partir do site, seria necessária integração aprovada com a plataforma oficial WhatsApp Business, além de controles de acesso e conformidade corporativa.
